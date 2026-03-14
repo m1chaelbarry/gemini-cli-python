@@ -1,0 +1,34 @@
+{
+  "batch": "abstraction_fitness",
+  "batch_index": 6,
+  "assessments": {
+    "abstraction_fitness": 90.0
+  },
+  "dimension_notes": {
+    "abstraction_fitness": {
+      "evidence": [
+        "GeminiCLI is a focused abstraction around subprocess orchestration.",
+        "RunConfig correctly consolidates many related CLI flags into a single object.",
+        "Avoids 'helper-module' sprawl by keeping related logic in focused private modules."
+      ],
+      "sub_axes": {
+        "abstraction_leverage": 95.0,
+        "indirection_cost": 95.0,
+        "interface_honesty": 90.0,
+        "delegation_density": 100.0,
+        "definition_directness": 85.0,
+        "type_discipline": 100.0
+      },
+      "impact_scope": "codebase",
+      "fix_scope": "single_edit",
+      "confidence": "high"
+    }
+  },
+  "dimension_judgment": {
+    "abstraction_fitness": {
+      "dimension_character": "Abstractions are earned and lean. The codebase avoids unnecessary indirection and provides a direct, honest API.",
+      "score_rationale": "The abstraction fits the problem perfectly. High scores across sub-axes reflect the lack of 'abstraction overhead'."
+    }
+  },
+  "issues": []
+}

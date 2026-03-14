@@ -1,0 +1,583 @@
+{
+  "assessments": {
+    "abstraction_fitness": {
+      "score": 90.0,
+      "components": [
+        "Abstraction Leverage",
+        "Indirection Cost",
+        "Interface Honesty",
+        "Delegation Density",
+        "Definition Directness",
+        "Type Discipline"
+      ],
+      "component_scores": {
+        "Abstraction Leverage": 95.0,
+        "Indirection Cost": 95.0,
+        "Interface Honesty": 90.0,
+        "Delegation Density": 100.0,
+        "Definition Directness": 85.0,
+        "Type Discipline": 100.0
+      }
+    },
+    "ai_generated_debt": 99.0,
+    "api_surface_coherence": 98.0,
+    "authorization_consistency": 95.0,
+    "contract_coherence": 97.0,
+    "convention_outlier": 98.0,
+    "cross_module_architecture": 95.0,
+    "dependency_health": 100.0,
+    "design_coherence": 94.0,
+    "error_consistency": 88.0,
+    "high_level_elegance": 92.0,
+    "incomplete_migration": 100.0,
+    "initialization_coupling": 96.0,
+    "logic_clarity": 93.0,
+    "low_level_elegance": 82.0,
+    "mid_level_elegance": 94.0,
+    "naming_quality": 96.0,
+    "package_organization": 97.0,
+    "test_strategy": 95.0,
+    "type_safety": 99.0
+  },
+  "dimension_notes": {
+    "cross_module_architecture": {
+      "evidence": [
+        "Clean facade in gemini_cli/__init__.py re-exports primary symbols.",
+        "Unidirectional dependency flow: __init__ -> _client -> _parser -> _models.",
+        "_models.py acts as a clean leaf node containing shared state/types with zero outward dependencies.",
+        "Boundary integrity is maintained; internal modules are prefixed with '_'."
+      ],
+      "impact_scope": "codebase",
+      "fix_scope": "single_edit",
+      "confidence": "high",
+      "issues_preventing_higher_score": "Mechanical signals for orphaned files are dismissed as they are properly exposed via __init__.py."
+    },
+    "high_level_elegance": {
+      "evidence": [
+        "Small and consistent public API surface (GeminiCLI.run).",
+        "Clear ownership: process management in _client, parsing in _parser, data in _models.",
+        "Project structure directly maps to domain capabilities (CLI wrapping)."
+      ],
+      "impact_scope": "codebase",
+      "fix_scope": "single_edit",
+      "confidence": "high",
+      "issues_preventing_higher_score": ""
+    },
+    "convention_outlier": {
+      "evidence": [
+        "Consistent use of snake_case for functions and variables.",
+        "PascalCase used consistently for classes (GeminiCLI, RunConfig).",
+        "Re-export pattern in __init__.py is standard and cleanly implemented."
+      ],
+      "impact_scope": "codebase",
+      "fix_scope": "single_edit",
+      "confidence": "high",
+      "issues_preventing_higher_score": ""
+    },
+    "error_consistency": {
+      "evidence": [
+        "Consistent 'Error as value' strategy via RunResult.error string.",
+        "Custom error detection in _check_stderr handles known failure modes (auth, quota).",
+        "Use of errors='replace' in stream decoding prevents crashes on malformed output."
+      ],
+      "impact_scope": "module",
+      "fix_scope": "single_edit",
+      "confidence": "high",
+      "issues_preventing_higher_score": ""
+    },
+    "naming_quality": {
+      "evidence": [
+        "Highly descriptive function names: extract_results, parse_event, build_args.",
+        "Model names map clearly to domain: RunConfig, RunResult, Event.",
+        "Private helpers are clearly marked and aptly named (e.g., _drain, _kill)."
+      ],
+      "impact_scope": "codebase",
+      "fix_scope": "single_edit",
+      "confidence": "high",
+      "issues_preventing_higher_score": ""
+    },
+    "abstraction_fitness": {
+      "evidence": [
+        "GeminiCLI is a focused abstraction around subprocess orchestration.",
+        "RunConfig correctly consolidates many related CLI flags into a single object.",
+        "Avoids 'helper-module' sprawl by keeping related logic in focused private modules."
+      ],
+      "impact_scope": "codebase",
+      "fix_scope": "single_edit",
+      "confidence": "high",
+      "issues_preventing_higher_score": "",
+      "sub_axes": {
+        "abstraction_leverage": 95.0,
+        "indirection_cost": 95.0,
+        "interface_honesty": 90.0,
+        "delegation_density": 100.0,
+        "definition_directness": 85.0,
+        "type_discipline": 100.0
+      }
+    },
+    "dependency_health": {
+      "evidence": [
+        "Zero external dependencies in the production code.",
+        "Full reliance on standard library (asyncio, json, shutil, logging, time).",
+        "No circular dependencies detected in the import graph."
+      ],
+      "impact_scope": "codebase",
+      "fix_scope": "single_edit",
+      "confidence": "high",
+      "issues_preventing_higher_score": ""
+    },
+    "low_level_elegance": {
+      "evidence": [
+        "_execute in _client.py has high cyclomatic complexity (>12) due to error handling and stream orchestration.",
+        "Use of 'assert' in _execute for runtime flow control (B101).",
+        "Control flow in parse_event is direct and covers many edge cases cleanly."
+      ],
+      "impact_scope": "module",
+      "fix_scope": "single_edit",
+      "confidence": "high",
+      "issues_preventing_higher_score": ""
+    },
+    "mid_level_elegance": {
+      "evidence": [
+        "Clean handoff between process output (list[str]) and the parser (extract_results).",
+        "Data translation happens in exactly one place (_parser.py).",
+        "Integration seams avoid glue-code entropy; collaborator roles are distinct."
+      ],
+      "impact_scope": "module",
+      "fix_scope": "single_edit",
+      "confidence": "high",
+      "issues_preventing_higher_score": ""
+    },
+    "test_strategy": {
+      "evidence": [
+        "Thorough test suite using pytest and unittest.mock.",
+        "High-value coverage of parsing edge cases (empty lines, noise, malformed JSON).",
+        "Process orchestration tested via AsyncMock, including timeouts and exit codes.",
+        "Mechanical signals for 'untested' modules are false positives; tests exist in /tests."
+      ],
+      "impact_scope": "subsystem",
+      "fix_scope": "single_edit",
+      "confidence": "high",
+      "issues_preventing_higher_score": "Mechanical test_coverage signals are false positives."
+    },
+    "api_surface_coherence": {
+      "evidence": [
+        "Public API is strictly controlled via __init__.py __all__.",
+        "Internal modules are clearly marked with underscores (_client, _models, _parser).",
+        "Consistent use of async/await for I/O bound operations.",
+        "Naming conventions are intuitive and follow Python standards."
+      ],
+      "impact_scope": "codebase",
+      "fix_scope": "none",
+      "confidence": "high",
+      "issues_preventing_higher_score": "None. The API surface is exceptionally clean."
+    },
+    "authorization_consistency": {
+      "evidence": [
+        "Consistent detection of authentication failures via _check_stderr.",
+        "Clear error messages instructing users to run `gemini auth login`.",
+        "Centralized handling of auth-related stderr markers."
+      ],
+      "impact_scope": "local",
+      "fix_scope": "none",
+      "confidence": "high",
+      "issues_preventing_higher_score": "Relies on string matching in stderr which is standard for CLI wrappers but theoretically fragile if CLI output changes significantly."
+    },
+    "ai_generated_debt": {
+      "evidence": [
+        "Code exhibits high intentionality and consistent style.",
+        "Documentation is precise and context-aware, not generic.",
+        "Error handling patterns are robust and specific to the domain.",
+        "No evidence of 'hallucinated' parameters or redundant logic typical of unrefined AI output."
+      ],
+      "impact_scope": "none",
+      "fix_scope": "none",
+      "confidence": "high",
+      "issues_preventing_higher_score": "None."
+    },
+    "incomplete_migration": {
+      "evidence": [
+        "Consistent use of modern Python features (slots, dataclasses, type hints).",
+        "No deprecated patterns or 'TODO' comments related to architectural shifts.",
+        "The project structure is cohesive and fully realized."
+      ],
+      "impact_scope": "none",
+      "fix_scope": "none",
+      "confidence": "high",
+      "issues_preventing_higher_score": "None."
+    },
+    "package_organization": {
+      "evidence": [
+        "Standard src-layout is used, which is best practice for Python packages.",
+        "Internal implementation is hidden from the public API via underscore prefixes.",
+        "Models are centralized in a dedicated module, facilitating reuse and preventing circular imports."
+      ],
+      "impact_scope": "codebase",
+      "fix_scope": "none",
+      "confidence": "high",
+      "issues_preventing_higher_score": "Minor: The project is small enough that organization is easy; the true test will be as it scales."
+    },
+    "initialization_coupling": {
+      "evidence": [
+        "GeminiCLI class is fully parameterized via its __init__.",
+        "No reliance on global environment variables during object instantiation (they are likely handled by the CLI binary itself).",
+        "Clear separation between object creation and execution (run method)."
+      ],
+      "impact_scope": "local",
+      "fix_scope": "none",
+      "confidence": "high",
+      "issues_preventing_higher_score": "None. The initialization logic is clean and decoupled."
+    },
+    "design_coherence": {
+      "evidence": [
+        "Consistent architectural pattern (Request -> Execute -> Parse -> Result).",
+        "Uniform error handling strategy across modules.",
+        "The design maps cleanly to the underlying problem domain (CLI interaction)."
+      ],
+      "impact_scope": "codebase",
+      "fix_scope": "none",
+      "confidence": "high",
+      "issues_preventing_higher_score": "Minor complexity in process orchestration (_execute method) could be simplified with further abstraction if the number of CLI commands grows."
+    },
+    "contract_coherence": {
+      "evidence": [
+        "Strong typing for request (RunConfig) and response (RunResult) objects.",
+        "Use of Enums for fixed configuration values (ApprovalMode, OutputFormat).",
+        "Result object correctly captures both success (response, events) and failure (error, exit_code) states without ambiguity."
+      ],
+      "impact_scope": "codebase",
+      "fix_scope": "none",
+      "confidence": "high",
+      "issues_preventing_higher_score": "None. The contracts are well-defined and consistently applied."
+    },
+    "logic_clarity": {
+      "evidence": [
+        "GeminiCLI._execute handles process creation, concurrent stream draining, and complex error classification in a single monolithic block.",
+        "parse_event implements a multi-rule heuristic for classifying lines, including JSON decoding and noise suppression fallbacks.",
+        "extract_results performs redundant isinstance checks on event data that was already validated during the parse phase."
+      ],
+      "impact_scope": "module",
+      "fix_scope": "single_edit",
+      "confidence": "high",
+      "issues_preventing_higher_score": "High cyclomatic complexity in core execution and parsing routines."
+    },
+    "type_safety": {
+      "evidence": [
+        "Exhaustive use of Python type hints throughout the codebase.",
+        "Use of TYPE_CHECKING blocks to handle circular dependencies or heavy imports.",
+        "Dataclasses are marked as frozen and use slots, ensuring strict structural integrity and immutability.",
+        "Enum types are used correctly for all category-based parameters."
+      ],
+      "impact_scope": "codebase",
+      "fix_scope": "none",
+      "confidence": "high",
+      "issues_preventing_higher_score": "None. Type safety is a primary strength of this implementation."
+    }
+  },
+  "dimension_judgment": {
+    "cross_module_architecture": {
+      "dimension_character": "The codebase exhibits a textbook layered architecture for a library wrapper. Dependencies are strictly acyclic and flow towards stable data models.",
+      "score_rationale": "Score reflects the near-perfect organization and boundary integrity for a project of this scale. No architectural defects were observed."
+    },
+    "high_level_elegance": {
+      "dimension_character": "The codebase is well-decomposed with a focused public entry point. Ownership boundaries are predictable and logical.",
+      "score_rationale": "High score due to the clean separation of the messy subprocess interaction from the structured output models."
+    },
+    "convention_outlier": {
+      "dimension_character": "The codebase follows standard Python conventions and internal consistency is excellent.",
+      "score_rationale": "Score is near-perfect as no meaningful outliers were found. Variation in imports (e.g. Any, logging) is driven by genuine need."
+    },
+    "error_consistency": {
+      "dimension_character": "Error handling is predictable and centralized. While simple (strings), it covers both expected CLI errors and unexpected exceptions.",
+      "score_rationale": "Strong score for consistency, but slightly reduced due to the generic nature of the error field which loses specific exception types."
+    },
+    "naming_quality": {
+      "dimension_character": "Naming is a strong suit of this codebase. Identifiers are communicative and avoid generic 'process/handle' traps.",
+      "score_rationale": "High score because names consistently reveal intent and match the behavior of the symbols they identify."
+    },
+    "abstraction_fitness": {
+      "dimension_character": "Abstractions are earned and lean. The codebase avoids unnecessary indirection and provides a direct, honest API.",
+      "score_rationale": "The abstraction fits the problem perfectly. High scores across sub-axes reflect the lack of 'abstraction overhead'."
+    },
+    "dependency_health": {
+      "dimension_character": "The codebase is extremely lean and self-contained, avoiding all third-party runtime dependencies.",
+      "score_rationale": "Perfect score for dependency health. The zero-dep approach is ideal for a lightweight CLI wrapper."
+    },
+    "low_level_elegance": {
+      "dimension_character": "Function internals are generally clear, but the core execution loop suffers from 'complexity gravity'.",
+      "score_rationale": "Score is lowered by the use of assertions for runtime checks and the complexity hotspot in the primary execution function."
+    },
+    "mid_level_elegance": {
+      "dimension_character": "Integration seams between the client and the parser are clean and minimal. Data flow is explicit and unsurprising.",
+      "score_rationale": "High score for the effective composition of collaborators and clear handoff mechanics."
+    },
+    "test_strategy": {
+      "dimension_character": "The project has a robust and idiomatic test strategy. It effectively uses mocking to isolate unit logic from subprocess side effects.",
+      "score_rationale": "Excellent score as the tests cover the most critical and complex parts of the logic (parsing and argument construction) with high fidelity."
+    },
+    "api_surface_coherence": {
+      "dimension_character": "The API surface is minimal and highly coherent, presenting a single entry point (GeminiCLI) and a few stable data models.",
+      "score_rationale": "Perfect adherence to encapsulation principles and public/private boundary separation."
+    },
+    "authorization_consistency": {
+      "dimension_character": "Authorization is handled by the underlying CLI; this wrapper consistently identifies and surfaces authentication states.",
+      "score_rationale": "High score for correct identification and actionable error messages regarding auth state."
+    },
+    "ai_generated_debt": {
+      "dimension_character": "The codebase appears to be the result of careful human engineering or high-quality AI assistance with rigorous human review.",
+      "score_rationale": "Score reflects the absence of technical debt typically associated with naive AI generation."
+    },
+    "incomplete_migration": {
+      "dimension_character": "The codebase is not in a state of transition; it is a completed, modern implementation.",
+      "score_rationale": "Perfect score as there are no signs of incomplete migrations or architectural residues."
+    },
+    "package_organization": {
+      "dimension_character": "The package follows standard Python community best practices for structure and visibility.",
+      "score_rationale": "High score for adopting the src-layout and proper symbol exposure."
+    },
+    "initialization_coupling": {
+      "dimension_character": "Initialization is handled correctly through dependency injection of the binary path, avoiding hardcoded dependencies.",
+      "score_rationale": "High score for following SOLID principles regarding object construction."
+    },
+    "design_coherence": {
+      "dimension_character": "The codebase is conceptually unified and its design is appropriate for its purpose.",
+      "score_rationale": "High score reflecting a logical and well-executed design."
+    },
+    "contract_coherence": {
+      "dimension_character": "External and internal contracts are robust and prevent common integration errors via strict typing.",
+      "score_rationale": "High score for leveraging dataclasses and Enums to create clear communication protocols."
+    },
+    "logic_clarity": {
+      "dimension_character": "The codebase demonstrates high logic clarity with explicit parsing rules and well-structured subprocess management. Control flow is generally direct and defensive, ensuring reliable resource cleanup and error reporting.",
+      "score_rationale": "93.0 reflects a high degree of confidence in the logic's correctness and maintainability. Minimal sloppiness exists, primarily limited to complexity hotspots in the core execution and parsing paths."
+    },
+    "type_safety": {
+      "dimension_character": "The project demonstrates modern Python type safety at its best.",
+      "score_rationale": "Score reflects the comprehensive and correct application of static analysis signals."
+    }
+  },
+  "issues": [
+    {
+      "concern_verdict": "dismissed",
+      "concern_fingerprint": "orphaned::src/gemini_cli/_client.py",
+      "reasoning": "Properly exposed via package facade."
+    },
+    {
+      "dimension": "error_consistency",
+      "identifier": "generic_error_string",
+      "summary": "RunResult.error string loses exception context",
+      "confidence": "medium",
+      "suggestion": "Consider adding an error_type enum or preserving the exception object in a separate field.",
+      "related_files": [
+        "src/gemini_cli/_models.py",
+        "src/gemini_cli/_client.py"
+      ],
+      "evidence": [
+        "RunResult.error is a str, which requires callers to use string matching if they want to handle specific failure types programmatically."
+      ],
+      "impact_scope": "module",
+      "fix_scope": "multi_file_refactor"
+    },
+    {
+      "dimension": "low_level_elegance",
+      "identifier": "assert_usage",
+      "summary": "Use of assert for runtime checks in _execute",
+      "confidence": "high",
+      "suggestion": "Replace with explicit 'if proc.stdout is None: raise ...' or verify pipe existence during process creation.",
+      "related_files": [
+        "src/gemini_cli/_client.py"
+      ],
+      "evidence": [
+        "assert proc.stdout is not None",
+        "assert proc.stderr is not None"
+      ],
+      "impact_scope": "local",
+      "fix_scope": "single_edit"
+    },
+    {
+      "dimension": "low_level_elegance",
+      "identifier": "high_complexity_execute",
+      "summary": "_execute function has high cyclomatic complexity",
+      "confidence": "high",
+      "suggestion": "Extract stream draining and error result construction into smaller helpers.",
+      "related_files": [
+        "src/gemini_cli/_client.py"
+      ],
+      "evidence": [
+        "The _execute method handles pre-flight checks, spawning, draining, timeout handling, and multiple error return paths in one block."
+      ],
+      "impact_scope": "local",
+      "fix_scope": "single_edit"
+    },
+    {
+      "concern_verdict": "dismissed",
+      "concern_fingerprint": "test_coverage::src/gemini_cli/_client.py",
+      "reasoning": "Module is thoroughly tested in tests/test_client.py."
+    },
+    {
+      "dimension": "logic_clarity",
+      "identifier": "complex_execute_monolith",
+      "summary": "High cyclomatic complexity in GeminiCLI._execute",
+      "confidence": "high",
+      "suggestion": "Extract the stream draining logic and stderr error classification into dedicated private helper methods to reduce the cognitive load of the main execution path.",
+      "related_files": [
+        "src/gemini_cli/_client.py"
+      ],
+      "evidence": [
+        "The _execute method (lines 138-235) manages subprocess lifecycle, concurrent stream draining via closures, and detailed error classification in a single block."
+      ],
+      "impact_scope": "local",
+      "fix_scope": "single_edit"
+    },
+    {
+      "dimension": "logic_clarity",
+      "identifier": "overloaded_line_parser",
+      "summary": "parse_event consolidates too many parsing heuristics",
+      "confidence": "high",
+      "suggestion": "Refactor parse_event to delegate to specific rule processors (e.g., _parse_json_dict, _is_noise) to clarify the priority and structure of the parsing logic.",
+      "related_files": [
+        "src/gemini_cli/_parser.py"
+      ],
+      "evidence": [
+        "parse_event (lines 23-75) mixes JSON decoding, noise prefix filtering, and fallback heuristics for missing 'type' fields into one branching routine."
+      ],
+      "impact_scope": "local",
+      "fix_scope": "single_edit"
+    }
+  ],
+  "review_quality": {
+    "batch_count": 20,
+    "dimension_coverage": 0.05,
+    "evidence_density": 3.1,
+    "high_score_missing_issue_note": 7
+  },
+  "review_scope": {
+    "reviewed_files_count": 0,
+    "successful_batch_count": 20,
+    "full_sweep_included": false,
+    "total_files": 4,
+    "imported_dimensions": [
+      "abstraction_fitness",
+      "ai_generated_debt",
+      "api_surface_coherence",
+      "authorization_consistency",
+      "contract_coherence",
+      "convention_outlier",
+      "cross_module_architecture",
+      "dependency_health",
+      "design_coherence",
+      "error_consistency",
+      "high_level_elegance",
+      "incomplete_migration",
+      "initialization_coupling",
+      "logic_clarity",
+      "low_level_elegance",
+      "mid_level_elegance",
+      "naming_quality",
+      "package_organization",
+      "test_strategy",
+      "type_safety"
+    ]
+  },
+  "provenance": {
+    "kind": "blind_review_batch_import",
+    "blind": true,
+    "runner": "dry-run",
+    "run_stamp": "20260314_204445",
+    "created_at": "2026-03-14T20:46:34+00:00",
+    "batch_count": 20,
+    "batch_indexes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "packet_path": "C:\\Projects\\gemini-cli-python\\.desloppify\\review_packet_blind.json",
+    "packet_sha256": "a8ab3fae3dea0a33a54a6403e26e34f7ebb434b81ac8cb77ecf4c6f7bc9b0208"
+  },
+  "assessment_coverage": {
+    "scored_dimensions": [
+      "naming_quality",
+      "logic_clarity",
+      "type_safety",
+      "contract_coherence",
+      "error_consistency",
+      "abstraction_fitness",
+      "ai_generated_debt",
+      "high_level_elegance",
+      "mid_level_elegance",
+      "low_level_elegance",
+      "cross_module_architecture",
+      "initialization_coupling",
+      "convention_outlier",
+      "dependency_health",
+      "test_strategy",
+      "api_surface_coherence",
+      "authorization_consistency",
+      "incomplete_migration",
+      "package_organization",
+      "design_coherence"
+    ],
+    "selected_dimensions": [
+      "naming_quality",
+      "logic_clarity",
+      "type_safety",
+      "contract_coherence",
+      "error_consistency",
+      "abstraction_fitness",
+      "ai_generated_debt",
+      "high_level_elegance",
+      "mid_level_elegance",
+      "low_level_elegance",
+      "cross_module_architecture",
+      "initialization_coupling",
+      "convention_outlier",
+      "dependency_health",
+      "test_strategy",
+      "api_surface_coherence",
+      "authorization_consistency",
+      "incomplete_migration",
+      "package_organization",
+      "design_coherence"
+    ],
+    "imported_dimensions": [
+      "abstraction_fitness",
+      "ai_generated_debt",
+      "api_surface_coherence",
+      "authorization_consistency",
+      "contract_coherence",
+      "convention_outlier",
+      "cross_module_architecture",
+      "dependency_health",
+      "design_coherence",
+      "error_consistency",
+      "high_level_elegance",
+      "incomplete_migration",
+      "initialization_coupling",
+      "logic_clarity",
+      "low_level_elegance",
+      "mid_level_elegance",
+      "naming_quality",
+      "package_organization",
+      "test_strategy",
+      "type_safety"
+    ],
+    "missing_dimensions": []
+  }
+}

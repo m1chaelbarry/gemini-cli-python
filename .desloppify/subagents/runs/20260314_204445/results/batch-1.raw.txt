@@ -1,0 +1,54 @@
+{
+  "batch": "cross_module_architecture",
+  "batch_index": 1,
+  "assessments": {
+    "cross_module_architecture": 95.0
+  },
+  "dimension_notes": {
+    "cross_module_architecture": {
+      "evidence": [
+        "Clean facade in gemini_cli/__init__.py re-exports primary symbols.",
+        "Unidirectional dependency flow: __init__ -> _client -> _parser -> _models.",
+        "_models.py acts as a clean leaf node containing shared state/types with zero outward dependencies.",
+        "Boundary integrity is maintained; internal modules are prefixed with '_'."
+      ],
+      "impact_scope": "codebase",
+      "fix_scope": "single_edit",
+      "confidence": "high",
+      "issues_preventing_higher_score": "Mechanical signals for orphaned files are dismissed as they are properly exposed via __init__.py."
+    }
+  },
+  "dimension_judgment": {
+    "cross_module_architecture": {
+      "dimension_character": "The codebase exhibits a textbook layered architecture for a library wrapper. Dependencies are strictly acyclic and flow towards stable data models.",
+      "score_rationale": "Score reflects the near-perfect organization and boundary integrity for a project of this scale. No architectural defects were observed."
+    }
+  },
+  "issues": [
+    {
+      "dimension": "cross_module_architecture",
+      "identifier": "dismiss_orphaned_signals",
+      "summary": "Mechanical signals for orphaned files are false positives",
+      "related_files": [
+        "src/gemini_cli/_client.py",
+        "src/gemini_cli/_parser.py",
+        "src/gemini_cli/_models.py"
+      ],
+      "evidence": [
+        "Files are flagged as orphaned despite being imported by the package __init__.py."
+      ],
+      "suggestion": "Dismiss orphaned signals as the files are correctly part of the package internal structure.",
+      "confidence": "high",
+      "impact_scope": "local",
+      "fix_scope": "single_edit",
+      "concern_verdict": "dismissed",
+      "concern_fingerprint": "orphaned::src/gemini_cli/_client.py",
+      "reasoning": "Properly exposed via package facade."
+    }
+  ],
+  "retrospective": {
+    "possible_false_positives": [
+      "orphaned"
+    ]
+  }
+}

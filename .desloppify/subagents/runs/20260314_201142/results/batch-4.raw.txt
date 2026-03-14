@@ -1,0 +1,43 @@
+{
+  "batch": "error_consistency",
+  "batch_index": 4,
+  "assessments": {
+    "error_consistency": 88.0
+  },
+  "dimension_notes": {
+    "error_consistency": {
+      "evidence": [
+        "Consistent 'Error as value' strategy via RunResult.error string.",
+        "Custom error detection in _check_stderr handles known failure modes (auth, quota).",
+        "Use of errors='replace' in stream decoding prevents crashes on malformed output."
+      ],
+      "impact_scope": "module",
+      "fix_scope": "single_edit",
+      "confidence": "high"
+    }
+  },
+  "dimension_judgment": {
+    "error_consistency": {
+      "dimension_character": "Error handling is predictable and centralized. While simple (strings), it covers both expected CLI errors and unexpected exceptions.",
+      "score_rationale": "Strong score for consistency, but slightly reduced due to the generic nature of the error field which loses specific exception types."
+    }
+  },
+  "issues": [
+    {
+      "dimension": "error_consistency",
+      "identifier": "generic_error_string",
+      "summary": "RunResult.error string loses exception context",
+      "related_files": [
+        "src/gemini_cli/_models.py",
+        "src/gemini_cli/_client.py"
+      ],
+      "evidence": [
+        "RunResult.error is a str, which requires callers to use string matching if they want to handle specific failure types programmatically."
+      ],
+      "suggestion": "Consider adding an error_type enum or preserving the exception object in a separate field.",
+      "confidence": "medium",
+      "impact_scope": "module",
+      "fix_scope": "multi_file_refactor"
+    }
+  ]
+}

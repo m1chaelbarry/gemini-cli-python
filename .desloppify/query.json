@@ -1,0 +1,1323 @@
+{
+  "command": "scan",
+  "overall_score": 90.6,
+  "objective_score": 66.9,
+  "strict_score": 90.6,
+  "verified_strict_score": 66.9,
+  "prev_overall_score": 90.6,
+  "prev_objective_score": 66.9,
+  "prev_strict_score": 90.6,
+  "prev_verified_strict_score": 66.9,
+  "profile": "full",
+  "noise_budget": 10,
+  "noise_global_budget": 0,
+  "hidden_by_detector": {},
+  "hidden_total": 0,
+  "diff": {
+    "new": 0,
+    "auto_resolved": 20,
+    "reopened": 0,
+    "total_current": 10,
+    "suspect_detectors": [
+      "review"
+    ],
+    "chronic_reopeners": [],
+    "skipped_other_lang": 0,
+    "resolved_out_of_scope": 0,
+    "ignored": 4,
+    "ignore_patterns": 5,
+    "raw_issues": 10,
+    "suppressed_pct": 40.0
+  },
+  "stats": {
+    "total": 34,
+    "auto_resolved": 0,
+    "deferred": 0,
+    "false_positive": 0,
+    "fixed": 25,
+    "open": 9,
+    "triaged_out": 0,
+    "wontfix": 0,
+    "by_tier": {
+      "1": {
+        "auto_resolved": 0,
+        "deferred": 0,
+        "false_positive": 0,
+        "fixed": 4,
+        "open": 0,
+        "triaged_out": 0,
+        "wontfix": 0
+      },
+      "2": {
+        "auto_resolved": 0,
+        "deferred": 0,
+        "false_positive": 0,
+        "fixed": 1,
+        "open": 3,
+        "triaged_out": 0,
+        "wontfix": 0
+      },
+      "3": {
+        "auto_resolved": 0,
+        "deferred": 0,
+        "false_positive": 0,
+        "fixed": 0,
+        "open": 6,
+        "triaged_out": 0,
+        "wontfix": 0
+      },
+      "4": {
+        "auto_resolved": 0,
+        "deferred": 0,
+        "false_positive": 0,
+        "fixed": 20,
+        "open": 0,
+        "triaged_out": 0,
+        "wontfix": 0
+      }
+    }
+  },
+  "open_scope": {
+    "in_scope": 9,
+    "out_of_scope": 0,
+    "global": 9
+  },
+  "warnings": [
+    "Coverage reduced (security): bandit is not installed \u2014 Python-specific security checks will be skipped. Repercussion: Python-specific security coverage is reduced; clean security output may miss shell injection, unsafe deserialization, and risky SQL/subprocess patterns. Fix: Install Bandit: pip install bandit"
+  ],
+  "dimension_scores": {
+    "Code quality": {
+      "score": 92.9,
+      "strict": 92.9,
+      "verified_strict_score": 92.9,
+      "checks": 31,
+      "failing": 4,
+      "tier": 3,
+      "detectors": {
+        "unused": {
+          "potential": 4,
+          "pass_rate": 1.0,
+          "failing": 0,
+          "weighted_failures": 0.0
+        },
+        "smells": {
+          "potential": 4,
+          "pass_rate": 0.44999999999999996,
+          "failing": 4,
+          "weighted_failures": 2.2
+        },
+        "orphaned": {
+          "potential": 4,
+          "pass_rate": 1.0,
+          "failing": 0,
+          "weighted_failures": 0.0
+        },
+        "flat_dirs": {
+          "potential": 3,
+          "pass_rate": 1.0,
+          "failing": 0,
+          "weighted_failures": 0.0
+        },
+        "facade": {
+          "potential": 4,
+          "pass_rate": 1.0,
+          "failing": 0,
+          "weighted_failures": 0.0
+        },
+        "dict_keys": {
+          "potential": 4,
+          "pass_rate": 1.0,
+          "failing": 0,
+          "weighted_failures": 0.0
+        },
+        "global_mutable_config": {
+          "potential": 4,
+          "pass_rate": 1.0,
+          "failing": 0,
+          "weighted_failures": 0.0
+        },
+        "private_imports": {
+          "potential": 4,
+          "pass_rate": 1.0,
+          "failing": 0,
+          "weighted_failures": 0.0
+        }
+      }
+    },
+    "Security": {
+      "score": 95.4,
+      "strict": 95.4,
+      "verified_strict_score": 95.4,
+      "checks": 13,
+      "failing": 2,
+      "tier": 4,
+      "detectors": {
+        "cycles": {
+          "potential": 4,
+          "pass_rate": 1.0,
+          "failing": 0,
+          "weighted_failures": 0.0
+        },
+        "security": {
+          "potential": 9,
+          "pass_rate": 0.9333333333333333,
+          "failing": 2,
+          "weighted_failures": 0.6,
+          "coverage_status": "reduced",
+          "coverage_confidence": 0.6,
+          "coverage_summary": "bandit is not installed \u2014 Python-specific security checks will be skipped."
+        }
+      },
+      "coverage_status": "reduced",
+      "coverage_confidence": 0.6,
+      "coverage_impacts": [
+        {
+          "detector": "security",
+          "status": "reduced",
+          "confidence": 0.6,
+          "summary": "bandit is not installed \u2014 Python-specific security checks will be skipped."
+        }
+      ]
+    },
+    "File health": {
+      "score": 100.0,
+      "strict": 100.0,
+      "verified_strict_score": 100.0,
+      "checks": 4,
+      "failing": 0,
+      "tier": 3,
+      "detectors": {
+        "structural": {
+          "potential": 4,
+          "pass_rate": 1.0,
+          "failing": 0,
+          "weighted_failures": 0.0
+        }
+      }
+    },
+    "Duplication": {
+      "score": 100.0,
+      "strict": 100.0,
+      "verified_strict_score": 100.0,
+      "checks": 13,
+      "failing": 0,
+      "tier": 3,
+      "detectors": {
+        "dupes": {
+          "potential": 13,
+          "pass_rate": 1.0,
+          "failing": 0,
+          "weighted_failures": 0.0
+        }
+      }
+    },
+    "Test health": {
+      "score": 0.0,
+      "strict": 0.0,
+      "verified_strict_score": 0.0,
+      "checks": 28,
+      "failing": 3,
+      "tier": 4,
+      "detectors": {
+        "test_coverage": {
+          "potential": 28,
+          "pass_rate": 0.0,
+          "failing": 3,
+          "weighted_failures": 28.433851346924705
+        }
+      }
+    },
+    "Abstraction fit": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "abstraction_fitness",
+          "configured_weight": 8.0,
+          "components": []
+        }
+      }
+    },
+    "AI generated debt": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "ai_generated_debt",
+          "configured_weight": 1.0,
+          "components": []
+        }
+      }
+    },
+    "API coherence": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "api_surface_coherence",
+          "configured_weight": 1.0,
+          "components": []
+        }
+      }
+    },
+    "Auth consistency": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "authorization_consistency",
+          "configured_weight": 1.0,
+          "components": []
+        }
+      }
+    },
+    "Contracts": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "contract_coherence",
+          "configured_weight": 12.0,
+          "components": []
+        }
+      }
+    },
+    "Convention drift": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "convention_outlier",
+          "configured_weight": 1.0,
+          "components": []
+        }
+      }
+    },
+    "Cross-module arch": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "cross_module_architecture",
+          "configured_weight": 1.0,
+          "components": []
+        }
+      }
+    },
+    "Dep health": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "dependency_health",
+          "configured_weight": 1.0,
+          "components": []
+        }
+      }
+    },
+    "Design coherence": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "design_coherence",
+          "configured_weight": 10.0,
+          "components": []
+        }
+      }
+    },
+    "Error consistency": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "error_consistency",
+          "configured_weight": 3.0,
+          "components": []
+        }
+      }
+    },
+    "High elegance": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "high_level_elegance",
+          "configured_weight": 22.0,
+          "components": []
+        }
+      }
+    },
+    "Stale migration": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "incomplete_migration",
+          "configured_weight": 1.0,
+          "components": []
+        }
+      }
+    },
+    "Init coupling": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "initialization_coupling",
+          "configured_weight": 1.0,
+          "components": []
+        }
+      }
+    },
+    "Logic clarity": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "logic_clarity",
+          "configured_weight": 6.0,
+          "components": []
+        }
+      }
+    },
+    "Low elegance": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "low_level_elegance",
+          "configured_weight": 12.0,
+          "components": []
+        }
+      }
+    },
+    "Mid elegance": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "mid_level_elegance",
+          "configured_weight": 22.0,
+          "components": []
+        }
+      }
+    },
+    "Naming quality": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "naming_quality",
+          "configured_weight": 2.0,
+          "components": []
+        }
+      }
+    },
+    "Structure nav": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "package_organization",
+          "configured_weight": 5.0,
+          "components": []
+        }
+      }
+    },
+    "Test strategy": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "test_strategy",
+          "configured_weight": 1.0,
+          "components": []
+        }
+      }
+    },
+    "Type safety": {
+      "score": 98.5,
+      "strict": 98.5,
+      "verified_strict_score": 98.5,
+      "checks": 10,
+      "failing": 0,
+      "tier": 4,
+      "detectors": {
+        "subjective_assessment": {
+          "potential": 10,
+          "pass_rate": 0.985,
+          "failing": 0,
+          "weighted_failures": 0.15,
+          "assessment_score": 98.5,
+          "placeholder": false,
+          "dimension_key": "type_safety",
+          "configured_weight": 12.0,
+          "components": []
+        }
+      }
+    }
+  },
+  "score_breakdown": {
+    "overall_score": 90.6,
+    "mechanical_fraction": 0.25,
+    "subjective_fraction": 0.75,
+    "mechanical_avg": 66.88279569892474,
+    "subjective_avg": 98.5,
+    "entries": [
+      {
+        "name": "Code quality",
+        "pool": "mechanical",
+        "score": 92.9,
+        "checks": 31.0,
+        "sample_factor": 0.155,
+        "configured_weight": 1.0,
+        "effective_weight": 0.155,
+        "pool_share": 0.3333333333333333,
+        "overall_per_point": 0.08333333333333333,
+        "overall_contribution": 7.741666666666667,
+        "overall_drag": 0.5916666666666661
+      },
+      {
+        "name": "Security",
+        "pool": "mechanical",
+        "score": 95.4,
+        "checks": 13.0,
+        "sample_factor": 0.065,
+        "configured_weight": 1.0,
+        "effective_weight": 0.065,
+        "pool_share": 0.13978494623655913,
+        "overall_per_point": 0.03494623655913978,
+        "overall_contribution": 3.3338709677419356,
+        "overall_drag": 0.1607526881720428
+      },
+      {
+        "name": "File health",
+        "pool": "mechanical",
+        "score": 100.0,
+        "checks": 4.0,
+        "sample_factor": 0.02,
+        "configured_weight": 2.0,
+        "effective_weight": 0.04,
+        "pool_share": 0.08602150537634408,
+        "overall_per_point": 0.02150537634408602,
+        "overall_contribution": 2.150537634408602,
+        "overall_drag": 0.0
+      },
+      {
+        "name": "Duplication",
+        "pool": "mechanical",
+        "score": 100.0,
+        "checks": 13.0,
+        "sample_factor": 0.065,
+        "configured_weight": 1.0,
+        "effective_weight": 0.065,
+        "pool_share": 0.13978494623655913,
+        "overall_per_point": 0.03494623655913978,
+        "overall_contribution": 3.494623655913978,
+        "overall_drag": 0.0
+      },
+      {
+        "name": "Test health",
+        "pool": "mechanical",
+        "score": 0.0,
+        "checks": 28.0,
+        "sample_factor": 0.14,
+        "configured_weight": 1.0,
+        "effective_weight": 0.14,
+        "pool_share": 0.3010752688172043,
+        "overall_per_point": 0.07526881720430108,
+        "overall_contribution": 0.0,
+        "overall_drag": 7.526881720430108
+      },
+      {
+        "name": "Abstraction fit",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 8.0,
+        "effective_weight": 8.0,
+        "pool_share": 0.06504065040650407,
+        "overall_per_point": 0.04878048780487805,
+        "overall_contribution": 4.804878048780488,
+        "overall_drag": 0.07317073170731708
+      },
+      {
+        "name": "AI generated debt",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 1.0,
+        "effective_weight": 1.0,
+        "pool_share": 0.008130081300813009,
+        "overall_per_point": 0.006097560975609756,
+        "overall_contribution": 0.600609756097561,
+        "overall_drag": 0.009146341463414635
+      },
+      {
+        "name": "API coherence",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 1.0,
+        "effective_weight": 1.0,
+        "pool_share": 0.008130081300813009,
+        "overall_per_point": 0.006097560975609756,
+        "overall_contribution": 0.600609756097561,
+        "overall_drag": 0.009146341463414635
+      },
+      {
+        "name": "Auth consistency",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 1.0,
+        "effective_weight": 1.0,
+        "pool_share": 0.008130081300813009,
+        "overall_per_point": 0.006097560975609756,
+        "overall_contribution": 0.600609756097561,
+        "overall_drag": 0.009146341463414635
+      },
+      {
+        "name": "Contracts",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 12.0,
+        "effective_weight": 12.0,
+        "pool_share": 0.0975609756097561,
+        "overall_per_point": 0.07317073170731708,
+        "overall_contribution": 7.207317073170732,
+        "overall_drag": 0.10975609756097562
+      },
+      {
+        "name": "Convention drift",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 1.0,
+        "effective_weight": 1.0,
+        "pool_share": 0.008130081300813009,
+        "overall_per_point": 0.006097560975609756,
+        "overall_contribution": 0.600609756097561,
+        "overall_drag": 0.009146341463414635
+      },
+      {
+        "name": "Cross-module arch",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 1.0,
+        "effective_weight": 1.0,
+        "pool_share": 0.008130081300813009,
+        "overall_per_point": 0.006097560975609756,
+        "overall_contribution": 0.600609756097561,
+        "overall_drag": 0.009146341463414635
+      },
+      {
+        "name": "Dep health",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 1.0,
+        "effective_weight": 1.0,
+        "pool_share": 0.008130081300813009,
+        "overall_per_point": 0.006097560975609756,
+        "overall_contribution": 0.600609756097561,
+        "overall_drag": 0.009146341463414635
+      },
+      {
+        "name": "Design coherence",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 10.0,
+        "effective_weight": 10.0,
+        "pool_share": 0.08130081300813008,
+        "overall_per_point": 0.06097560975609756,
+        "overall_contribution": 6.0060975609756095,
+        "overall_drag": 0.09146341463414634
+      },
+      {
+        "name": "Error consistency",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 3.0,
+        "effective_weight": 3.0,
+        "pool_share": 0.024390243902439025,
+        "overall_per_point": 0.01829268292682927,
+        "overall_contribution": 1.801829268292683,
+        "overall_drag": 0.027439024390243906
+      },
+      {
+        "name": "High elegance",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 22.0,
+        "effective_weight": 22.0,
+        "pool_share": 0.17886178861788618,
+        "overall_per_point": 0.13414634146341464,
+        "overall_contribution": 13.213414634146343,
+        "overall_drag": 0.20121951219512196
+      },
+      {
+        "name": "Stale migration",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 1.0,
+        "effective_weight": 1.0,
+        "pool_share": 0.008130081300813009,
+        "overall_per_point": 0.006097560975609756,
+        "overall_contribution": 0.600609756097561,
+        "overall_drag": 0.009146341463414635
+      },
+      {
+        "name": "Init coupling",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 1.0,
+        "effective_weight": 1.0,
+        "pool_share": 0.008130081300813009,
+        "overall_per_point": 0.006097560975609756,
+        "overall_contribution": 0.600609756097561,
+        "overall_drag": 0.009146341463414635
+      },
+      {
+        "name": "Logic clarity",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 6.0,
+        "effective_weight": 6.0,
+        "pool_share": 0.04878048780487805,
+        "overall_per_point": 0.03658536585365854,
+        "overall_contribution": 3.603658536585366,
+        "overall_drag": 0.05487804878048781
+      },
+      {
+        "name": "Low elegance",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 12.0,
+        "effective_weight": 12.0,
+        "pool_share": 0.0975609756097561,
+        "overall_per_point": 0.07317073170731708,
+        "overall_contribution": 7.207317073170732,
+        "overall_drag": 0.10975609756097562
+      },
+      {
+        "name": "Mid elegance",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 22.0,
+        "effective_weight": 22.0,
+        "pool_share": 0.17886178861788618,
+        "overall_per_point": 0.13414634146341464,
+        "overall_contribution": 13.213414634146343,
+        "overall_drag": 0.20121951219512196
+      },
+      {
+        "name": "Naming quality",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 2.0,
+        "effective_weight": 2.0,
+        "pool_share": 0.016260162601626018,
+        "overall_per_point": 0.012195121951219513,
+        "overall_contribution": 1.201219512195122,
+        "overall_drag": 0.01829268292682927
+      },
+      {
+        "name": "Structure nav",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 5.0,
+        "effective_weight": 5.0,
+        "pool_share": 0.04065040650406504,
+        "overall_per_point": 0.03048780487804878,
+        "overall_contribution": 3.0030487804878048,
+        "overall_drag": 0.04573170731707317
+      },
+      {
+        "name": "Test strategy",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 1.0,
+        "effective_weight": 1.0,
+        "pool_share": 0.008130081300813009,
+        "overall_per_point": 0.006097560975609756,
+        "overall_contribution": 0.600609756097561,
+        "overall_drag": 0.009146341463414635
+      },
+      {
+        "name": "Type safety",
+        "pool": "subjective",
+        "score": 98.5,
+        "checks": 0.0,
+        "sample_factor": 1.0,
+        "configured_weight": 12.0,
+        "effective_weight": 12.0,
+        "pool_share": 0.0975609756097561,
+        "overall_per_point": 0.07317073170731708,
+        "overall_contribution": 7.207317073170732,
+        "overall_drag": 0.10975609756097562
+      }
+    ]
+  },
+  "subjective_integrity": {
+    "status": "pass",
+    "target_score": 95.0,
+    "matched_count": 0,
+    "matched_dimensions": [],
+    "reset_dimensions": []
+  },
+  "score_confidence": {
+    "status": "reduced",
+    "confidence": 0.6,
+    "detectors": [
+      {
+        "detector": "security",
+        "status": "reduced",
+        "confidence": 0.6,
+        "summary": "bandit is not installed \u2014 Python-specific security checks will be skipped.",
+        "impact": "Python-specific security coverage is reduced; clean security output may miss shell injection, unsafe deserialization, and risky SQL/subprocess patterns.",
+        "remediation": "Install Bandit: pip install bandit",
+        "tool": "bandit",
+        "reason": "missing_dependency"
+      }
+    ],
+    "dimensions": [
+      "Security"
+    ]
+  },
+  "potentials": {
+    "python": {
+      "unused": 4,
+      "structural": 4,
+      "flat_dirs": 3,
+      "props": 0,
+      "responsibility_cohesion": 0,
+      "single_use": 0,
+      "cycles": 4,
+      "orphaned": 4,
+      "facade": 4,
+      "coupling": 0,
+      "uncalled_functions": 0,
+      "test_coverage": 28,
+      "smells": 4,
+      "global_mutable_config": 4,
+      "security": 9,
+      "private_imports": 4,
+      "dict_keys": 4,
+      "unused_enums": 4,
+      "subjective_review": 20,
+      "boilerplate_duplication": 0,
+      "dupes": 13,
+      "stale_wontfix": 0
+    }
+  },
+  "scan_coverage": {
+    "python": {
+      "status": "reduced",
+      "confidence": 0.6,
+      "detectors": {
+        "security": {
+          "detector": "security",
+          "status": "reduced",
+          "confidence": 0.6,
+          "summary": "bandit is not installed \u2014 Python-specific security checks will be skipped.",
+          "impact": "Python-specific security coverage is reduced; clean security output may miss shell injection, unsafe deserialization, and risky SQL/subprocess patterns.",
+          "remediation": "Install Bandit: pip install bandit",
+          "tool": "bandit",
+          "reason": "missing_dependency"
+        }
+      },
+      "warnings": [
+        {
+          "detector": "security",
+          "status": "reduced",
+          "confidence": 0.6,
+          "summary": "bandit is not installed \u2014 Python-specific security checks will be skipped.",
+          "impact": "Python-specific security coverage is reduced; clean security output may miss shell injection, unsafe deserialization, and risky SQL/subprocess patterns.",
+          "remediation": "Install Bandit: pip install bandit",
+          "tool": "bandit",
+          "reason": "missing_dependency"
+        }
+      ],
+      "updated_at": "2026-03-14T20:52:49+00:00"
+    }
+  },
+  "zone_distribution": {
+    "production": 4,
+    "test": 5
+  },
+  "narrative": {
+    "phase": "stagnation",
+    "headline": "\u26a0 2 security issues \u2014 review before other cleanup. All T1 items cleared!",
+    "dimensions": {
+      "lowest_dimensions": [
+        {
+          "name": "Test health",
+          "strict": 0.0,
+          "failing": 3,
+          "impact": 0.0
+        },
+        {
+          "name": "Code quality",
+          "strict": 92.9,
+          "failing": 4,
+          "impact": 0.0
+        },
+        {
+          "name": "Security",
+          "strict": 95.4,
+          "failing": 2,
+          "impact": 0.0
+        }
+      ],
+      "biggest_gap_dimensions": [],
+      "stagnant_dimensions": [
+        {
+          "name": "Code quality",
+          "strict": 92.9,
+          "stuck_scans": 5
+        },
+        {
+          "name": "Security",
+          "strict": 95.4,
+          "stuck_scans": 5
+        },
+        {
+          "name": "File health",
+          "strict": 100.0,
+          "stuck_scans": 5
+        },
+        {
+          "name": "Duplication",
+          "strict": 100.0,
+          "stuck_scans": 5
+        },
+        {
+          "name": "Test health",
+          "strict": 0.0,
+          "stuck_scans": 5
+        },
+        {
+          "name": "AI generated debt",
+          "strict": 98.5,
+          "stuck_scans": 5
+        },
+        {
+          "name": "API coherence",
+          "strict": 98.5,
+          "stuck_scans": 5
+        },
+        {
+          "name": "Convention drift",
+          "strict": 98.5,
+          "stuck_scans": 5
+        },
+        {
+          "name": "Type safety",
+          "strict": 98.5,
+          "stuck_scans": 5
+        }
+      ]
+    },
+    "actions": [
+      {
+        "type": "refactor",
+        "detector": "test_coverage",
+        "count": 3,
+        "description": "3 test_coverage issues in 1 cluster(s) \u2014 run `desloppify next`",
+        "command": "desloppify next",
+        "impact": 0.0,
+        "dimension": "Test health",
+        "priority": 1,
+        "clusters": [
+          "auto/test_coverage"
+        ],
+        "cluster_count": 1,
+        "lane": "test_coverage"
+      },
+      {
+        "type": "manual_fix",
+        "detector": "smells",
+        "count": 4,
+        "description": "4 smells issues \u2014 inspect with `desloppify next` and fix manually",
+        "command": "desloppify show smells --status open",
+        "impact": 0.0,
+        "dimension": "Code quality",
+        "priority": 2,
+        "lane": "refactor"
+      },
+      {
+        "type": "manual_fix",
+        "detector": "security",
+        "count": 2,
+        "description": "2 security issues in 1 cluster(s) \u2014 run `desloppify next`",
+        "command": "desloppify next",
+        "impact": 0.0,
+        "dimension": "Security",
+        "priority": 3,
+        "clusters": [
+          "auto/security"
+        ],
+        "cluster_count": 1,
+        "lane": "refactor"
+      }
+    ],
+    "strategy": {
+      "fixer_leverage": {
+        "auto_fixable_count": 0,
+        "total_count": 9,
+        "coverage": 0.0,
+        "impact_ratio": 0.0,
+        "recommendation": "none"
+      },
+      "lanes": {
+        "refactor": {
+          "actions": [
+            2,
+            3
+          ],
+          "file_count": 2,
+          "total_impact": 0.0,
+          "automation": "manual",
+          "run_first": false
+        },
+        "test_coverage": {
+          "actions": [
+            1
+          ],
+          "file_count": 2,
+          "total_impact": 0.0,
+          "automation": "manual",
+          "run_first": false
+        }
+      },
+      "can_parallelize": false,
+      "hint": "Try a different dimension to break the plateau."
+    },
+    "tools": {
+      "fixers": [],
+      "move": {
+        "available": true,
+        "relevant": false,
+        "reason": null,
+        "usage": "desloppify move <source> <dest> [--dry-run]"
+      },
+      "plan": {
+        "command": "desloppify plan",
+        "description": "Generate prioritized markdown cleanup plan"
+      },
+      "badge": {
+        "generated": true,
+        "in_readme": true,
+        "path": "scorecard.png",
+        "recommendation": null
+      }
+    },
+    "debt": {
+      "overall_gap": 0.0,
+      "wontfix_count": 0,
+      "worst_dimension": null,
+      "worst_gap": 0.0,
+      "trend": "stable"
+    },
+    "milestone": "All T1 items cleared!",
+    "primary_action": {
+      "command": "desloppify next",
+      "description": "3 test_coverage issues in 1 cluster(s) \u2014 run `desloppify next`"
+    },
+    "why_now": "Try a different dimension to break the plateau.",
+    "verification_step": {
+      "command": "desloppify scan",
+      "reason": "revalidate after changes"
+    },
+    "risk_flags": [],
+    "strict_target": {
+      "target": 95.0,
+      "current": 90.6,
+      "gap": 4.4,
+      "state": "below",
+      "warning": null
+    },
+    "reminders": [
+      {
+        "type": "report_scores",
+        "message": "ALWAYS share ALL scores with the user: overall, objective, and strict, plus every dimension score (lenient + strict), including subjective dimensions. The goal is to maximize strict scores.",
+        "command": null,
+        "no_decay": true,
+        "priority": 3,
+        "severity": "low"
+      }
+    ],
+    "reminder_history": {
+      "zone_classification": 3,
+      "report_scores": 12,
+      "review_issues_pending": 3,
+      "stagnant_nudge": 5,
+      "feedback_nudge": 3,
+      "review_not_run": 3
+    }
+  },
+  "config": {
+    "target_strict_score": 95,
+    "review_max_age_days": 30,
+    "review_batch_max_files": 80,
+    "holistic_max_age_days": 30,
+    "generate_scorecard": true,
+    "badge_path": "scorecard.png",
+    "exclude": [],
+    "ignore": [
+      "orphaned::src/gemini_cli/_client.py",
+      "orphaned::src/gemini_cli/_models.py",
+      "orphaned::src/gemini_cli/_parser.py",
+      "facade::src/gemini_cli/__init__.py",
+      "orphaned::src/gemini_cli/*.py"
+    ],
+    "ignore_metadata": {},
+    "zone_overrides": {
+      "src/gemini_cli/__init__.py": "production"
+    },
+    "review_dimensions": [],
+    "large_files_threshold": 0,
+    "props_threshold": 0,
+    "issue_noise_budget": 10,
+    "issue_noise_global_budget": 0,
+    "execution_log_max_entries": 10000,
+    "needs_rescan": false,
+    "languages": {},
+    "commit_tracking_enabled": true,
+    "commit_pr": 0,
+    "commit_default_branch": "",
+    "commit_message_template": "desloppify: {status} {count} issue(s) \u2014 {summary}",
+    "trust_plugins": false
+  },
+  "plan": {
+    "active": true,
+    "focus": null,
+    "total_ordered": 2,
+    "total_skipped": 0,
+    "plan_overrides_narrative": true
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "batch": "naming_quality",
+  "batch_index": 5,
+  "assessments": {
+    "naming_quality": 96.0
+  },
+  "dimension_notes": {
+    "naming_quality": {
+      "evidence": [
+        "Highly descriptive function names: extract_results, parse_event, build_args.",
+        "Model names map clearly to domain: RunConfig, RunResult, Event.",
+        "Private helpers are clearly marked and aptly named (e.g., _drain, _kill)."
+      ],
+      "impact_scope": "codebase",
+      "fix_scope": "single_edit",
+      "confidence": "high"
+    }
+  },
+  "dimension_judgment": {
+    "naming_quality": {
+      "dimension_character": "Naming is a strong suit of this codebase. Identifiers are communicative and avoid generic 'process/handle' traps.",
+      "score_rationale": "High score because names consistently reveal intent and match the behavior of the symbols they identify."
+    }
+  },
+  "issues": []
+}

@@ -1,0 +1,30 @@
+{
+  "batch": "authorization_consistency",
+  "batch_index": 12,
+  "assessments": {
+    "authorization_consistency": 95.0
+  },
+  "dimension_notes": {
+    "authorization_consistency": {
+      "evidence": [
+        "Consistent detection of authentication failures via _check_stderr.",
+        "Clear error messages instructing users to run `gemini auth login`.",
+        "Centralized handling of auth-related stderr markers."
+      ],
+      "impact_scope": "local",
+      "fix_scope": "none",
+      "confidence": "high",
+      "issues_preventing_higher_score": "Relies on string matching in stderr which is standard for CLI wrappers but theoretically fragile if CLI output changes significantly."
+    }
+  },
+  "dimension_judgment": {
+    "authorization_consistency": {
+      "dimension_character": "Authorization is handled by the underlying CLI; this wrapper consistently identifies and surfaces authentication states.",
+      "score_rationale": "High score for correct identification and actionable error messages regarding auth state."
+    }
+  },
+  "issues": [],
+  "retrospective": {
+    "possible_false_positives": []
+  }
+}
